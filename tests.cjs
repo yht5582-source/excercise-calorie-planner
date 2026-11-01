@@ -80,6 +80,16 @@ console.log('Prescription selection (conditions stack)');
 t('general → 4 plans incl. running', () => { const r = P(); assert.equal(r.plans.length, 4); assert.ok(ids(r).includes('r_8')); });
 t('DM alone differs from general', () => assert.notDeepEqual(ids(P({}, { dm: true })), ids(P())));
 t('DM alone → walking first', () => assert.equal(ids(P({}, { dm: true }))[0], 'w_3_5'));
+t('DM alone → all < 6 MET, matches screening', () => {
+  const r = P({}, { dm: true });
+  assert.equal(r.screen.level, 'info');
+  assert.equal(r.plans.length, 3);
+  r.plans.forEach(p => { assert.ok(p.met < 6, p.id); assert.equal(p.intensity.key, 'moderate'); });
+});
+t('retinopathy note uses source wording', () => {
+  const n = P({}, { dm: true }).notes.map(x => x.text).join('');
+  assert.ok(n.includes('嚴重非增殖性或不穩定增殖性') && n.includes('未治療的增殖性'));
+});
 t('knee → no high-impact', () => P({}, { knee: true }).plans.forEach(p => assert.notEqual(p.impact, 'high')));
 t('BMI ≥30 auto → no high-impact', () => { const r = P({ weight: 95 }); assert.ok(r.conds.obese); r.plans.forEach(p => assert.notEqual(p.impact, 'high')); });
 t('CVD → all < 6 MET', () => P({}, { cvd: true }).plans.forEach(p => assert.ok(p.met < 6)));
