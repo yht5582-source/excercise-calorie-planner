@@ -781,7 +781,301 @@
       align-self: center;
     }
 
+    /* ---- 考題與心智圖 ---- */
+    .tab-btn.teach {
+      flex: 0 0 auto;
+    }
+
+    body.teach-view .preset-bar {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .tab-nav {
+        flex-wrap: wrap;
+      }
+      .tab-btn,
+      .tab-btn.teach {
+        flex: 1 1 100%;
+      }
+      .tab-btn.teach {
+        flex-basis: 40%;
+      }
+    }
+
+    .teach-intro {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .quiz-bar,
+    .map-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .quiz-score {
+      font-size: 0.88rem;
+      color: #44403C;
+    }
+
+    .quiz-score b {
+      color: var(--primary-hover);
+    }
+
+    .seg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .seg-btn {
+      border: 1px solid var(--border-color);
+      background: white;
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seg-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .seg-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    .q-no {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-hover);
+      margin-right: 8px;
+    }
+
+    .q-stem {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #1C1917;
+      margin: 8px 0 12px;
+    }
+
+    .q-opts {
+      display: grid;
+      gap: 8px;
+    }
+
+    .q-opt {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 6px;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background: #FAFAF9;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) {
+      background: #F7F4EE;
+      border-color: var(--primary);
+    }
+
+    .q-opt:disabled {
+      cursor: default;
+      color: var(--text-main);
+    }
+
+    .q-opt b {
+      color: var(--text-muted);
+    }
+
+    .q-opt.right {
+      background: var(--success-light);
+      border-color: var(--success);
+    }
+
+    .q-opt.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+    }
+
+    .q-explain {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #F5F2EB;
+      border-left: 3px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.86rem;
+      color: #44403C;
+    }
+
+    .q-explain:focus {
+      outline: none;
+    }
+
+    .q-explain .ok { color: var(--success); }
+    .q-explain .bad { color: var(--danger); }
+
+    .q-cite {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .seg-btn:focus-visible,
+    .q-opt:focus-visible,
+    .mm-btn:focus-visible {
+      outline: 3px solid rgba(217, 119, 6, 0.45);
+      outline-offset: 2px;
+    }
+
+    .mm {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 132px minmax(0, 1fr);
+      gap: 0 48px;
+      align-items: center;
+    }
+
+    .mm svg.links {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .mm svg.links path {
+      fill: none;
+      stroke-width: 1.6;
+    }
+
+    .mm svg.links path.l { stroke: var(--primary); }
+    .mm svg.links path.r { stroke: var(--secondary); }
+
+    .mm-root {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: white;
+      background: var(--primary-hover);
+      border-radius: 12px;
+      padding: 16px 10px;
+    }
+
+    .mm-side {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mm-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .mm-node {
+      background: var(--card-bg);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      min-width: 0;
+    }
+
+    .mm-side.right .mm-node {
+      border-color: var(--secondary);
+    }
+
+    .mm-btn {
+      width: 100%;
+      border: 0;
+      background: none;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1C1917;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+    }
+
+    .mm-btn i {
+      font-style: normal;
+      color: var(--text-muted);
+      flex: none;
+    }
+
+    .mm-node ul {
+      padding: 0 12px 10px 28px;
+      display: grid;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: #44403C;
+    }
+
+    .mm-node ul[hidden] {
+      display: none;
+    }
+
+    .mm-node li small {
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      margin-left: 4px;
+    }
+
+    @media (max-width: 860px) {
+      .mm {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+      .mm svg.links {
+        display: none;
+      }
+      .mm-root {
+        order: -1;
+      }
+    }
+
     @media print {
+      body.teach-view #tabContent2 {
+        display: none !important;
+      }
+      body:not(.teach-view) #tabContent3,
+      body:not(.teach-view) #tabContent4 {
+        display: none !important;
+      }
+      .quiz-bar,
+      .map-bar {
+        display: none !important;
+      }
       .action-bar, details.method, .preset-bar, .tab-nav {
         display: none !important;
       }
@@ -828,6 +1122,12 @@
       </button>
       <button class="tab-btn" id="tabBtn2" role="tab" aria-selected="false" aria-controls="tabContent2" tabindex="-1" onclick="switchTab(2)" onkeydown="tabKey(event)">
         <span>🎯 模式二：目標導向減重運動處方</span>
+      </button>
+      <button class="tab-btn teach" id="tabBtn3" role="tab" aria-selected="false" aria-controls="tabContent3" tabindex="-1" onclick="switchTab(3)" onkeydown="tabKey(event)">
+        <span>📝 考題</span>
+      </button>
+      <button class="tab-btn teach" id="tabBtn4" role="tab" aria-selected="false" aria-controls="tabContent4" tabindex="-1" onclick="switchTab(4)" onkeydown="tabKey(event)">
+        <span>🧠 心智圖</span>
       </button>
     </div>
 
@@ -1195,6 +1495,33 @@
       </div>
     </div>
 
+    <!-- ==================== TAB 3：考題 ==================== -->
+    <div id="tabContent3" role="tabpanel" aria-labelledby="tabBtn3" style="display: none;">
+      <p class="teach-intro">共 20 題：基礎 10 題、高階 10 題。計算題的數字與本工具引擎一致；點選答案後顯示解析與出處，不會儲存作答紀錄。</p>
+      <div class="quiz-bar">
+        <div class="seg" id="quiz_filter" role="group" aria-label="題目篩選">
+          <button class="seg-btn active" data-lv="all">全部</button>
+          <button class="seg-btn" data-lv="basic">基礎</button>
+          <button class="seg-btn" data-lv="adv">高階</button>
+        </div>
+        <div class="quiz-score" id="quiz_score" aria-live="polite"></div>
+        <button class="seg-btn" id="quiz_reset">重新作答</button>
+      </div>
+      <div id="quiz_list"></div>
+    </div>
+
+    <!-- ==================== TAB 4：心智圖 ==================== -->
+    <div id="tabContent4" role="tabpanel" aria-labelledby="tabBtn4" style="display: none;">
+      <div class="map-bar">
+        <p class="teach-intro" style="margin-bottom:0;">點選分支可展開重點；小字為出處。</p>
+        <div class="seg">
+          <button class="seg-btn" id="map_open">全部展開</button>
+          <button class="seg-btn" id="map_close">全部收合</button>
+        </div>
+      </div>
+      <div class="mm" id="mm"></div>
+    </div>
+
     <details class="method" id="method">
       <summary>📚 計算方法、判斷規則與參考文獻</summary>
 
@@ -1553,6 +1880,147 @@
     if (typeof module !== 'undefined') module.exports = EX;
     /*ENGINE-END*/
 
+    /*TEACH-START*/
+    // 選項順序固定，正確答案 A–D 各 5 題；計算題數字由 tests.cjs 對照引擎
+    const QUIZ = [
+      { lv: 'basic', q: '1 MET 的定義最接近下列何者？',
+        o: ['1 mL O₂/kg/min，約 3.5 kcal/kg/h', '3.5 mL O₂/kg/min，約 1 kcal/kg/h', '3.5 mL O₂/kg/h，約 1 kcal/kg/min', '7 mL O₂/kg/min，約 2 kcal/kg/h'], a: 1,
+        e: '1 MET 是安靜坐姿的耗氧量，本工具以 3.5 mL O₂/kg/min、約每公斤每小時 1 大卡換算。', s: '本頁計算方法；Herrmann 2024' },
+      { lv: 'basic', q: '體重 60 kg，平地健走（3.8 MET）50 分鐘。模式一的淨消耗約為多少？',
+        o: ['190 kcal', '228 kcal', '140 kcal', '114 kcal'], a: 2,
+        e: '總消耗 3.8 × 60 × 50/60 = 190 kcal。模式一淨消耗扣除 1 MET：(3.8 − 1) × 60 × 50/60 = 140 kcal。', s: '本頁計算方法' },
+      { lv: 'basic', q: '固定式健身車（約 90–100 W）在本工具為 6.0 MET，絕對強度屬於哪一級？',
+        o: ['低強度，因為不負重', '中等強度，因為未超過 6 MET', '視體重而定，無法判定', '高強度，≥6 MET'], a: 3,
+        e: '分級切點為 <3 低、3–5.9 中等、≥6 高強度。剛好 6.0 MET 就算高強度，與是否負重無關。', s: '本頁計算方法' },
+      { lv: 'basic', q: '40 歲女性，身高 160 cm、體重 60 kg。以 Mifflin-St Jeor 估算的 BMR 為多少？',
+        o: ['1239 kcal/日', '1405 kcal/日', '1400 kcal/日', '1078 kcal/日'], a: 0,
+        e: '10 × 60 + 6.25 × 160 − 5 × 40 − 161 = 1239。男性常數是 +5，所以同條件男性為 1405。', s: 'Mifflin 1990' },
+      { lv: 'basic', q: '8 週減 4 kg，選「運動 40%＋飲食 60%」。每日赤字如何分攤？',
+        o: ['運動 330、飲食 220 kcal', '運動 200、飲食 300 kcal', '運動 275、飲食 275 kcal', '運動 220、飲食 330 kcal'], a: 3,
+        e: '每日總赤字 4 × 7700 ÷ 8 ÷ 7 = 550 kcal，40% 為 220 kcal，60% 為 330 kcal。', s: '本頁計算方法' },
+      { lv: 'basic', q: '身高 172 cm、體重 78 kg，BMI 約 26.4。依國健署分級屬於哪一類？',
+        o: ['正常範圍', '過重', '輕度肥胖', '中度肥胖'], a: 1,
+        e: '分級為 18.5／24／27／30／35。26.4 落在 24 至未滿 27，屬過重。', s: '國健署成人肥胖定義' },
+      { lv: 'basic', q: '跑步（8.5 MET）每次 30 分鐘、每週 3 天。換算成中等強度當量後，是否達 WHO 的 150 分鐘？',
+        o: ['90 分鐘，未達 150', '270 分鐘，接近 300', '180 分鐘，已達 150', '120 分鐘，未達 150'], a: 2,
+        e: '每週 90 分鐘高強度。本工具以高強度 1 分鐘等於中等 2 分鐘換算，即 180 分鐘。WHO 75–150 分鐘高強度與 150–300 分鐘中等強度並列。', s: 'Bull 2020' },
+      { lv: 'basic', q: 'ACSM 2015 運動前篩檢模型依據哪三項因素？',
+        o: ['目前活動量、症狀或已知疾病、預期運動強度', '年齡、BMI、心血管危險因子的個數', '靜止心率、血壓、最大攝氧量估計值', '性別、家族史、過去一年的體重變化'], a: 0,
+        e: '新模型以這三項判斷，心血管危險因子的評估不再列入運動前篩檢流程，但仍是疾病預防的重要目標。', s: 'Riebe 2015 摘要' },
+      { lv: 'basic', q: '本工具的每日攝取下限，女性與男性分別是多少？',
+        o: ['女 1000／男 1200 kcal', '女 1200／男 1500 kcal', '女 1500／男 1800 kcal', '女 1400／男 1600 kcal'], a: 1,
+        e: 'AHA/ACC/TOS 2013 的減重飲食處方中，女性 1200–1500、男性 1500–1800 kcal。本工具取區間下緣作為下限，低於時顯示紅色警示。', s: 'Jensen 2014' },
+      { lv: 'basic', q: '多數糖尿病成人的有氧運動安排，下列何者正確？',
+        o: ['每週 ≥150 分鐘，集中 1–2 天完成即可', '每週 ≥300 分鐘，而且每天都要運動', '每週 ≥75 分鐘中等強度，至少 2 天', '每週 ≥150 分鐘、至少 3 天，不連續 2 天不動'], a: 3,
+        e: 'Colberg 2016 建議每週 150 分鐘以上中等至高強度活動，分散至少 3 天，且不連續超過 2 天不活動。年輕、體能好者，高強度或間歇訓練最少 75 分鐘可能已足夠。', s: 'Colberg 2016' },
+
+      { lv: 'adv', q: '55 歲第 2 型糖尿病女性，近 6 個月未規律運動，無任何症狀，想開始快走。依 ACSM 2015 應如何建議？',
+        o: ['先取得醫療評估，再從低至中等強度開始', '無症狀，可直接開始高強度間歇訓練', '不需評估，糖尿病只算危險因子', '必須先做運動負荷試驗才可活動'], a: 0,
+        e: '未規律運動加上已知代謝疾病，建議先取得醫療評估。若她已規律運動且無症狀，則可持續中等強度，要進階到高強度前再評估。', s: 'Riebe 2015；本頁判斷規則' },
+      { lv: 'adv', q: '60 歲男性僅有高血壓、未規律運動、無症狀。本工具的輸出何者正確？',
+        o: ['須先取得醫療評估，因高血壓被 ACSM 2015 列為已知心血管疾病', '篩檢不需事先評估；處方仍限 <6 MET', '篩檢不需事先評估；處方也不設強度上限', '須先取得醫療評估；處方限 <3 MET'], a: 1,
+        e: '篩檢與處方是兩層規則。高血壓屬危險因子，不是篩檢模型的「已知疾病」；但高血壓與近期未規律運動都會在處方層把有氧活動限制在 <6 MET，這是本工具的保守規則。', s: 'Riebe 2015；本頁判斷規則' },
+      { lv: 'adv', q: '72 歲長者使用本工具時，羽球（休閒，5.5 MET）不會出現在處方中。主要原因是什麼？',
+        o: ['5.5 MET 已超過 65 歲以上的強度上限', '屬含急停與跳躍的高衝擊活動', '羽球未收錄於 2024 Compendium', '球類活動不計入每週運動量'], a: 1,
+        e: '上限是 <6 MET，5.5 MET 並未超過。排除它的是另一條限制：≥65 歲、膝痛、BMI≥30 不排入高衝擊活動。兩條限制是分開判斷的。', s: '本頁判斷規則' },
+      { lv: 'adv', q: '52 歲女性，160 cm、72 kg，久坐、膝痛，12 週減 5 kg、每週 4 天、全靠運動。水中有氧（5.5 MET）算出單次 145 分鐘，判定不可行。要讓這項處方單次 ≤60 分鐘，應怎麼調整？',
+        o: ['維持 12 週，把水中有氧改成跑步', '每週減為 3 天，單次時間就會縮短', '延長到約 29 週，或運動分攤降到約 42%', '維持原設定，把上限放寬到 90 分鐘'], a: 2,
+        e: '本例每分鐘淨消耗約 5.7 kcal，每週 4 × 60 分鐘約 1368 kcal。總需求 38500 kcal ÷ 1368 ≈ 29 週；若維持 12 週，運動只能分攤約 42%。跑步違反膝痛限制，減少天數反而拉長單次時間。', s: '本工具引擎' },
+      { lv: 'adv', q: '38 歲男性，172 cm、78 kg，BMR 1670 kcal。平地快走（4.8 MET）的個人校正 MET 約為多少，為什麼不同？',
+        o: ['約 4.8，校正不影響數值', '約 4.3，個人 RMR 高於 1 MET', '約 6.2，依體重比例放大', '約 5.4，個人 RMR 低於 1 MET'], a: 3,
+        e: '1 MET 相當於 78/60 = 1.30 kcal/分鐘，他的 RMR 為 1670/1440 ≈ 1.16 kcal/分鐘。校正值為 4.8 × 1.30 ÷ 1.16 ≈ 5.4，所以同一活動對他的相對強度較高。', s: '本頁計算方法；pacompendium.com' },
+      { lv: 'adv', q: '60 kg 女性想在 4 週內減 3.2 kg（每週 0.8 kg）。本工具的速度判定與建議週數為何？',
+        o: ['黃燈（超過體重 1%），建議延長至約 6 週', '適中（每週未超過 1 kg），不需調整', '紅燈（超過體重 1.5%），建議延長至約 5 週', '溫和（每週少於 1 kg），可再縮短週數'], a: 0,
+        e: '每週 0.8 kg 雖未超過 1 kg，但已是體重的 1.33%，所以亮黃燈。建議速度取 0.75 kg 與體重 1%（0.6 kg）的較小值：3.2 ÷ 0.6 ≈ 5.3，進位為 6 週。', s: '本頁判斷規則' },
+      { lv: 'adv', q: '45 歲女性，155 cm、62 kg，久坐，8 週減 5 kg，運動分攤 30%，建議攝取僅 962 kcal。下列哪個調整能讓攝取回到 1200 kcal 以上？',
+        o: ['維持 8 週，運動分攤改為 40%', '維持 8 週，運動分攤改為 50%', '延長到 16 週，運動分攤維持 30%', '延長到 12 週，運動分攤維持 30%'], a: 2,
+        e: 'TDEE 約 1443 kcal。四個選項的攝取依序約為 1031、1100、1203、1122 kcal，只有延長到 16 週超過下限。', s: '本工具引擎；Jensen 2014' },
+      { lv: 'adv', q: '依 Hall 2011 的經驗法則，長期維持每日少 100 kcal（約 418 kJ），體重變化最接近下列何者？',
+        o: ['每年固定減約 4.7 kg，直到赤字停止', '第一年減約 12 kg，之後持平', '第一週就達到最終減重量的一半', '最終約減 4 kg，約 1 年達一半、3 年達 95%'], a: 3,
+        e: '每日 100 kJ 的持續改變最終約對應 1 kg，約 1 年達一半、約 3 年達 95%。7700 kcal 線性算法會得出每年約 4.7 kg，且沒有上限，所以長期會高估。本工具的週數也是線性估算，停滯時要重新評估。', s: 'Hall 2011' },
+      { lv: 'adv', q: '依 ACSM 2009 立場聲明，下列關於每週 >250 分鐘身體活動的敘述何者正確？',
+        o: ['大型 RCT 已證實可預防復胖', '每週 150 分鐘即可達到相同減重量', '與減重後維持較好相關，但尚無設計良好的 RCT', '加上阻力訓練可明顯增加體重下降量'], a: 2,
+        e: '>250 分鐘與臨床上有意義的減重及減重後維持有關，但預防復胖尚無設計良好的 RCT。150–250 分鐘只帶來溫和減重；阻力訓練不增加體重下降量，但可能增加去脂體重。', s: 'Donnelly 2009 摘要' },
+      { lv: 'adv', q: '62 歲第 2 型糖尿病患者使用胰島素，併有不穩定增殖性視網膜病變，運動前血糖 82 mg/dL。下列何者最恰當？',
+        o: ['先補充 15–30 g 快速碳水，並避開跳躍、頭低位與憋氣', '血糖未低於 70 mg/dL，可直接開始高強度間歇', '使用胰島素不宜運動，改為只靠飲食減重', '運動前追加胰島素，避免運動後血糖上升'], a: 0,
+        e: '運動前血糖 <90 mg/dL 時，建議先補充 15–30 g 快速碳水，份量依體型與活動調整。嚴重非增殖性與不穩定增殖性視網膜病變，應避免高強度有氧或阻力運動、跳躍震動、頭低位活動與憋氣。', s: 'Colberg 2016 Table 1 與視網膜病變建議' }
+    ];
+
+    const MAP = {
+      left: [
+        ['先確認能否開處方', [
+          ['年齡 <18 歲：本工具不適用', '本頁規則'],
+          ['BMI <18.5：不再減重；有非預期體重下降時就醫', '本頁規則'],
+          ['目標體重 BMI <18.5：下修目標', '本頁規則'],
+          ['活動時胸痛、暈厥、不明喘或心悸、腳踝腫脹、跛行：先就醫', 'Riebe 2015']
+        ]],
+        ['ACSM 2015 運動前篩檢', [
+          ['三要素：目前活動量、症狀或已知疾病、預期強度', 'Riebe 2015'],
+          ['未規律運動＋已知心血管／代謝／腎臟疾病：先取得醫療評估', 'Riebe 2015'],
+          ['已規律運動＋已知疾病、無症狀：可持續中等強度，進階高強度前評估', 'Riebe 2015'],
+          ['高血壓等危險因子：不列入篩檢流程，但處方層仍限 <6 MET', '本頁規則']
+        ]],
+        ['熱量公式', [
+          ['總消耗 = MET × 體重 × 小時', '本頁公式'],
+          ['模式一淨消耗 = (MET − 1) × 體重 × 小時', '本頁公式'],
+          ['模式二淨消耗：以個人 BMR ÷ 1440 取代 1 MET', '本頁公式'],
+          ['BMR：Mifflin-St Jeor；TDEE = BMR × 活動係數', 'Mifflin 1990']
+        ]],
+        ['MET 怎麼解讀', [
+          ['絕對強度：<3 低、3–5.9 中等、≥6 高', '本頁規則'],
+          ['個人校正 MET = MET × (體重/60) ÷ 個人每分鐘 RMR', 'pacompendium.com'],
+          ['2024 成人版資料針對 19–59 歲，已移除 ≥60 歲數據', 'Herrmann 2024'],
+          ['長者以說話測試或自覺用力判斷強度', '本頁規則']
+        ]],
+        ['目標與安全速度', [
+          ['每日赤字 = 減重 kg × 7700 ÷ 週數 ÷ 7', '本頁公式'],
+          ['適中：每週 0.25–1 kg 且 ≤ 體重 1%', '本頁規則'],
+          ['黃燈 >1 kg 或 >1%；紅燈 >1.5 kg 或 >1.5%', '本頁規則'],
+          ['每日攝取下限：女 1200、男 1500 kcal', 'Jensen 2014']
+        ]]
+      ],
+      right: [
+        ['處方篩選（條件疊加）', [
+          ['膝痛、BMI≥30、≥65 歲：不排高衝擊活動', '本頁規則'],
+          ['心血管／腎臟病、高血壓、未規律運動、≥65 歲：<6 MET', '本頁規則'],
+          ['兩條限制分開判斷：低 MET 也可能是高衝擊', '本頁規則'],
+          ['選不同類型 3 項；無條件時 4 項', '本頁規則']
+        ]],
+        ['單次時間與可行性', [
+          ['單次 = 每週運動赤字 ÷ 天數 ÷ 每分鐘淨消耗', '本頁公式'],
+          ['進位到 5 分鐘，最少 15 分鐘', '本頁規則'],
+          ['>60 分鐘可分段；>90 分鐘判定不可行', '本頁規則'],
+          ['不可行時：延長週數、降低運動分攤或增加天數', '本頁規則']
+        ]],
+        ['每週運動量', [
+          ['WHO：150–300 分鐘中等或 75–150 分鐘高強度', 'Bull 2020'],
+          ['本工具以高強度 1 分鐘折算中等 2 分鐘', '本頁規則'],
+          ['150–250 分鐘：溫和減重；>250 分鐘：臨床有意義減重', 'Donnelly 2009'],
+          ['>250 分鐘與減重後維持相關，尚無設計良好 RCT', 'Donnelly 2009']
+        ]],
+        ['肌力與平衡', [
+          ['每週至少 2 天肌力訓練，主要大肌群', 'Bull 2020'],
+          ['阻力訓練不增加體重下降量，但可能增加去脂體重', 'Donnelly 2009'],
+          ['高血壓、心血管疾病：用力時吐氣，不憋氣', '本頁規則'],
+          ['≥65 歲：每週 ≥3 天平衡與多元功能訓練', 'Bull 2020']
+        ]],
+        ['糖尿病', [
+          ['每週 ≥150 分鐘、至少 3 天，不連續 2 天以上不活動', 'Colberg 2016'],
+          ['阻力訓練每週 2–3 次，不連續', 'Colberg 2016'],
+          ['久坐每 30 分鐘起身做輕度活動', 'Colberg 2016'],
+          ['運動前血糖 <90 mg/dL：補 15–30 g 快速碳水', 'Colberg 2016'],
+          ['嚴重非增殖性、不穩定增殖性視網膜病變：避免高強度、跳躍、頭低位、憋氣', 'Colberg 2016']
+        ]],
+        ['追蹤與停滯', [
+          ['前 2 週做處方時間 60–70%，之後每週約加 10%', '本頁建議'],
+          ['每週量體重、每月量腰圍；停滯 2–4 週重新評估', '本頁建議'],
+          ['每日 100 kJ 最終約 1 kg；約 1 年達一半、3 年達 95%', 'Hall 2011'],
+          ['7700 kcal 線性算法長期會高估減重量', 'Hall 2011']
+        ]]
+      ]
+    };
+    /*TEACH-END*/
+
     // ==================== UI ====================
     const $ = id => document.getElementById(id);
 
@@ -1818,19 +2286,28 @@
     }
 
     // ---------- Tabs & presets ----------
+    const TAB_COUNT = 4;
+    const TAB_HASH = { 3: 'quiz', 4: 'map' };
+
     function switchTab(tabIndex) {
-      [1, 2].forEach(n => {
+      for (let n = 1; n <= TAB_COUNT; n++) {
         $('tabContent' + n).style.display = n === tabIndex ? 'block' : 'none';
         const b = $('tabBtn' + n);
         b.classList.toggle('active', n === tabIndex);
         b.setAttribute('aria-selected', n === tabIndex ? 'true' : 'false');
         b.tabIndex = n === tabIndex ? 0 : -1;
-      });
+      }
+      document.body.classList.toggle('teach-view', tabIndex > 2);
+      const hash = TAB_HASH[tabIndex];
+      try { history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search); } catch (e) {}
+      if (tabIndex === 4) drawMap();
     }
 
     function tabKey(e) {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      const next = $('tabBtn1').classList.contains('active') ? 2 : 1;
+      let cur = 1;
+      for (let n = 1; n <= TAB_COUNT; n++) if ($('tabBtn' + n).classList.contains('active')) cur = n;
+      const next = (cur - 1 + (e.key === 'ArrowRight' ? 1 : TAB_COUNT - 1)) % TAB_COUNT + 1;
       switchTab(next);
       $('tabBtn' + next).focus();
       e.preventDefault();
@@ -1872,11 +2349,118 @@
       $('met_table').innerHTML = '<thead><tr><th>類別</th><th>活動</th><th>MET</th><th>代碼</th></tr></thead><tbody>' + rows.join('') + '</tbody>';
     }
 
+    // ---------- 考題 ----------
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    let quizAns = {};
+    let quizLv = 'all';
+
+    function renderQuiz() {
+      const L = 'ABCD';
+      $('quiz_list').innerHTML = QUIZ.map((x, i) => {
+        if (quizLv !== 'all' && x.lv !== quizLv) return '';
+        const got = quizAns[i], done = got != null;
+        const opts = x.o.map((t, j) => {
+          const cls = (done && j === x.a ? ' right' : '') + (done && j === got && j !== x.a ? ' wrong' : '');
+          return `<button class="q-opt${cls}" data-q="${i}" data-o="${j}"${done ? ' disabled' : ''}><b>${L[j]}</b><span>${esc(t)}</span></button>`;
+        }).join('');
+        const verdict = got === x.a ? '<strong class="ok">答對</strong>' : `<strong class="bad">答錯，正確答案 ${L[x.a]}</strong>`;
+        return `<div class="card"><div class="card-body">
+          <span class="q-no">第 ${i + 1} 題</span><span class="rx-tag ${x.lv === 'adv' ? 'tag-moderate' : 'tag-cardio'}">${x.lv === 'adv' ? '高階' : '基礎'}</span>
+          <p class="q-stem">${esc(x.q)}</p>
+          <div class="q-opts">${opts}</div>
+          ${done ? `<div class="q-explain" id="q_explain_${i}" tabindex="-1">${verdict}。${esc(x.e)}<div class="q-cite">出處：${esc(x.s)}</div></div>` : ''}
+        </div></div>`;
+      }).join('');
+      const score = lv => {
+        const list = QUIZ.map((x, i) => [x, i]).filter(([x]) => lv === 'all' || x.lv === lv);
+        const answered = list.filter(([, i]) => quizAns[i] != null);
+        return [answered.filter(([x, i]) => quizAns[i] === x.a).length, answered.length, list.length];
+      };
+      const [r, d, n] = score('all'), [br, bd] = score('basic'), [ar, ad] = score('adv');
+      $('quiz_score').innerHTML = `已答 <b>${d}/${n}</b>，答對 <b>${r}</b>｜基礎 <b>${br}/${bd}</b>｜高階 <b>${ar}/${ad}</b>`;
+    }
+
+    function initQuiz() {
+      $('quiz_list').addEventListener('click', e => {
+        const b = e.target.closest('.q-opt');
+        if (!b || b.disabled) return;
+        const i = Number(b.dataset.q);
+        quizAns[i] = Number(b.dataset.o);
+        const y = window.scrollY;
+        renderQuiz();
+        $('q_explain_' + i).focus({ preventScroll: true });
+        window.scrollTo(0, y);
+      });
+      $('quiz_filter').addEventListener('click', e => {
+        const b = e.target.closest('.seg-btn');
+        if (!b) return;
+        quizLv = b.dataset.lv;
+        $('quiz_filter').querySelectorAll('.seg-btn').forEach(x => x.classList.toggle('active', x === b));
+        renderQuiz();
+      });
+      $('quiz_reset').addEventListener('click', () => { quizAns = {}; renderQuiz(); });
+      renderQuiz();
+    }
+
+    // ---------- 心智圖 ----------
+    function mapSide(list, side, title) {
+      return `<div class="mm-side ${side}"><div class="mm-title">${title}</div>${list.map(([t, items]) =>
+        `<div class="mm-node" data-side="${side}"><button class="mm-btn" aria-expanded="false"><span>${esc(t)}</span><i>＋</i></button><ul hidden>${items.map(([x, s]) => `<li>${esc(x)}<small>${esc(s)}</small></li>`).join('')}</ul></div>`).join('')}</div>`;
+    }
+
+    function drawMap() {
+      const mm = $('mm');
+      const svg = mm.querySelector('svg.links');
+      if (!svg || !mm.offsetParent || getComputedStyle(svg).display === 'none') return;
+      const o = mm.getBoundingClientRect(), rt = mm.querySelector('.mm-root').getBoundingClientRect();
+      const cy = rt.top + rt.height / 2 - o.top;
+      svg.setAttribute('viewBox', `0 0 ${o.width} ${o.height}`);
+      svg.innerHTML = [...mm.querySelectorAll('.mm-node')].map(n => {
+        const b = n.querySelector('.mm-btn').getBoundingClientRect();
+        const y = b.top + b.height / 2 - o.top, left = n.dataset.side === 'left';
+        const x1 = (left ? rt.left : rt.right) - o.left, x2 = (left ? b.right : b.left) - o.left, mx = (x1 + x2) / 2;
+        return `<path class="${left ? 'l' : 'r'}" d="M${x1} ${cy} C${mx} ${cy} ${mx} ${y} ${x2} ${y}"/>`;
+      }).join('');
+    }
+
+    function setNode(n, open) {
+      n.querySelector('ul').hidden = !open;
+      const b = n.querySelector('.mm-btn');
+      b.setAttribute('aria-expanded', String(open));
+      b.querySelector('i').textContent = open ? '－' : '＋';
+    }
+
+    function initMap() {
+      $('mm').innerHTML = `<svg class="links" aria-hidden="true"></svg>${mapSide(MAP.left, 'left', '評估與計算')}<div class="mm-root">運動熱量與減重處方</div>${mapSide(MAP.right, 'right', '處方與追蹤')}`;
+      $('mm').addEventListener('click', e => {
+        const b = e.target.closest('.mm-btn');
+        if (!b) return;
+        const n = b.closest('.mm-node');
+        setNode(n, n.querySelector('ul').hidden);
+        drawMap();
+      });
+      const all = open => { document.querySelectorAll('.mm-node').forEach(n => setNode(n, open)); drawMap(); };
+      $('map_open').addEventListener('click', () => all(true));
+      $('map_close').addEventListener('click', () => all(false));
+      window.addEventListener('resize', drawMap);
+    }
+
+    function tabFromHash() {
+      const h = location.hash.slice(1);
+      if (h === 'quiz') switchTab(3);
+      else if (h === 'map') switchTab(4);
+    }
+
+    window.addEventListener('hashchange', tabFromHash);
+
     window.addEventListener('DOMContentLoaded', () => {
       renderMetTable();
       updateExerciseOptions();
       paintConditions();
       calcMode2();
+      initQuiz();
+      initMap();
+      tabFromHash();
     });
   </script>
 </body>

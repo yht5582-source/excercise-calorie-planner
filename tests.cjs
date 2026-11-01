@@ -126,5 +126,88 @@ t('corrected MET = MET × (kg/60) ÷ (BMR/1440)', () => { const r = P(); const p
 t('screening: disease + inactive → clearance', () => assert.equal(P({}, { dm: true, beginner: true }).screen.level, 'warning'));
 t('screening: hypertension alone is not "known disease"', () => assert.equal(P({}, { htn: true }).screen.level, 'success'));
 
+console.log('Quiz and mind map');
+const tm = html.match(/\/\*TEACH-START\*\/([\s\S]*?)\/\*TEACH-END\*\//);
+if (!tm) throw new Error('teach block not found');
+const { QUIZ, MAP } = new Function(tm[1] + ';return { QUIZ, MAP };')();
+const Q = n => QUIZ[n - 1];
+const correct = n => Q(n).o[Q(n).a];
+const F45 = { sex: 'female', age: 45, height: 155, weight: 62, lossKg: 5, weeks: 8, share: 0.3 };
+t('20 questions: 10 basic + 10 advanced', () => {
+  assert.equal(QUIZ.length, 20);
+  assert.equal(QUIZ.filter(x => x.lv === 'basic').length, 10);
+  assert.equal(QUIZ.filter(x => x.lv === 'adv').length, 10);
+});
+t('each question has 4 unique options, explanation and source', () => QUIZ.forEach((x, i) => {
+  assert.equal(x.o.length, 4, 'q' + (i + 1));
+  assert.equal(new Set(x.o).size, 4, 'q' + (i + 1));
+  assert.ok(x.a >= 0 && x.a <= 3 && x.e && x.s, 'q' + (i + 1));
+}));
+t('answers spread A–D 5 each', () => [0, 1, 2, 3].forEach(k => assert.equal(QUIZ.filter(x => x.a === k).length, 5)));
+t('correct option is not usually the single longest', () => {
+  const n = QUIZ.filter(x => x.o.every((s, j) => j === x.a || s.length < x.o[x.a].length)).length;
+  assert.ok(n <= 7, n + ' of 20');
+});
+t('Q2 net 140 kcal', () => { near(EX.burn(3.8, 60, 50).net, 140, 1e-9); near(EX.burn(3.8, 60, 50).gross, 190, 1e-9); assert.ok(correct(2).startsWith('140')); });
+t('Q3 exactly 6 MET is vigorous', () => { assert.equal(EX.BY_ID.c_st_mod.met, 6); assert.equal(EX.intensity(6).key, 'vigorous'); assert.ok(correct(3).startsWith('高強度')); });
+t('Q4 female BMR 1239, male 1405', () => { near(EX.bmr('female', 40, 160, 60), 1239, 1e-9); near(EX.bmr('male', 40, 160, 60), 1405, 1e-9); assert.ok(correct(4).startsWith('1239')); });
+t('Q5 split 220/330', () => { const r = P(); near(r.dailyEx, 220, 1e-9); near(r.dailyDiet, 330, 1e-9); assert.ok(correct(5).includes('運動 220')); });
+t('Q6 BMI 26.4 is overweight', () => { const r = P(); near(r.bmi, 26.4, 0.05); assert.equal(r.bmiCat.label, correct(6)); });
+t('Q7 vigorous 90 min = 180 moderate-equivalent', () => { assert.equal(EX.intensity(EX.BY_ID.r_8.met).key, 'vigorous'); assert.ok(correct(7).startsWith('180')); });
+t('Q9 floors 1200/1500', () => {
+  assert.equal(P().intakeFloor, 1500); assert.equal(P({ sex: 'female' }).intakeFloor, 1200);
+  assert.ok(correct(9).includes('1200') && correct(9).includes('1500'));
+});
+t('Q11 sedentary diabetes → clearance', () => { assert.equal(P({ age: 55, sex: 'female' }, { dm: true, beginner: true }).screen.level, 'warning'); assert.ok(correct(11).includes('醫療評估')); });
+t('Q12 hypertension: no clearance, plans < 6 MET', () => {
+  const r = P({ age: 60 }, { htn: true, beginner: true });
+  assert.equal(r.screen.level, 'success');
+  r.plans.forEach(p => assert.ok(p.met < 6));
+  assert.ok(correct(12).includes('<6 MET'));
+});
+t('Q13 badminton 5.5 MET is high impact, absent at ≥65', () => {
+  assert.equal(EX.BY_ID.sp_badminton.met, 5.5);
+  assert.equal(EX.POOL.find(p => p.id === 'sp_badminton').impact, 'high');
+  assert.ok(!ids(P({ age: 72 })).includes('sp_badminton'));
+});
+t('Q14 water aerobics 145 min → 29 weeks or 42%', () => {
+  const p = EX.plan({ sex: 'female', age: 52, height: 160, weight: 72, lossKg: 5, weeks: 12, days: 4, share: 1, activity: 1.2, conds: { knee: true } }).plans.find(x => x.id === 'sw_aerobics');
+  assert.equal(p.met, 5.5); assert.equal(p.minutes, 145); assert.equal(p.feas, 'infeasible');
+  assert.equal(p.weeksFor60, 29); assert.equal(Math.floor(p.shareFor60 * 100), 42);
+  near(p.netPerMin, 5.7, 0.01); near(p.netPerMin * 240, 1368, 1);
+  assert.ok(correct(14).includes('29') && correct(14).includes('42%'));
+});
+t('Q15 corrected MET ≈ 5.4', () => { const r = P(); near(r.bmr, 1670, 1e-9); near(4.8 * (78 / 60) / (r.bmr / 1440), 5.4, 0.05); assert.ok(correct(15).includes('5.4')); });
+t('Q16 warning, 6 weeks', () => {
+  const r = P({ sex: 'female', age: 30, height: 160, weight: 60, lossKg: 3.2, weeks: 4 });
+  assert.equal(r.rateLevel, 'warning'); assert.equal(r.suggestWeeks, 6); near(r.ratePct, 1.33, 0.01);
+  assert.ok(correct(16).includes('黃燈') && correct(16).includes('6 週'));
+});
+t('Q17 only 16 weeks clears 1200 kcal', () => {
+  const v = [[8, 0.4], [8, 0.5], [16, 0.3], [12, 0.3]].map(([weeks, share]) => Math.round(P({ ...F45, weeks, share }).intake));
+  assert.deepEqual(v, [1031, 1100, 1203, 1122]);
+  assert.equal(Math.round(P(F45).intake), 962);
+  assert.equal(Q(17).a, 2);
+});
+t('Q18 linear rule ≈ 4.7 kg/yr', () => { near(100 * 365 / EX.KCAL_PER_KG, 4.7, 0.05); assert.ok(correct(18).includes('約減 4 kg')); });
+t('Q20 insulin note says <90 and 15–30 g', () => {
+  const n = P({}, { dm: true, insulin: true }).notes.map(x => x.text).join('');
+  assert.ok(n.includes('90 mg/dL') && n.includes('15–30 g'));
+  assert.ok(correct(20).includes('15–30 g'));
+});
+t('map: both sides have branches, each item has a source', () => {
+  assert.ok(MAP.left.length >= 4 && MAP.right.length >= 4);
+  [...MAP.left, ...MAP.right].forEach(([title, items]) => {
+    assert.ok(title && items.length >= 3, title);
+    items.forEach(([x, s]) => assert.ok(x && s, title));
+  });
+});
+t('map numbers match the engine', () => {
+  const txt = JSON.stringify(MAP);
+  assert.equal(EX.KCAL_PER_KG, 7700); assert.ok(txt.includes('× 7700'));
+  assert.equal(P({ sex: 'female' }).intakeFloor, 1200); assert.ok(txt.includes('女 1200、男 1500'));
+  assert.ok(txt.includes('>90 分鐘判定不可行'));
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
